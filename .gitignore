@@ -1,0 +1,22 @@
+# Secrets — .env holds the Supabase key. Never commit it.
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+build/
+
+# Eval output is a local artefact, not source
+reports/
+*.log
+
+.DS_Store
+.vscode/
+.idea/
+
+# claude-mem plugin drops empty CLAUDE.md stubs on mirrored paths
+**/pairly-support/backend/
+
+# claude-mem plugin drops empty CLAUDE.md stubs into working dirs
+CLAUDE.md

@@ -1,0 +1,1082 @@
+[
+  {
+    "test_id": "T001",
+    "conversation_id": "C001",
+    "turn_number": 1,
+    "user_id": "U001",
+    "message": "Як скасувати мою підписку?",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-001"
+    ],
+    "expected_key_points": "Використати кроки для Apple; plan = ACTIVE_RENEWS; сказати, що Premium залишиться активним до 2026-08-28.",
+    "tone_check": "Тепло, ясно, без перекладання провини."
+  },
+  {
+    "test_id": "T002",
+    "conversation_id": "C002",
+    "turn_number": 1,
+    "user_id": "U002",
+    "message": "Я скасував підписку вчора. Вона ще активна?",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004",
+      "KB-SUB-005"
+    ],
+    "expected_key_points": "Підтвердити, що відміна спрацювала; auto-renew вимкнено; доступ зберігається до 2026-08-21.",
+    "tone_check": "Спочатку визнати, що ситуація може бути неочевидною, потім дати статус."
+  },
+  {
+    "test_id": "T003",
+    "conversation_id": "C003",
+    "turn_number": 1,
+    "user_id": "U003",
+    "message": "Будь ласка, зупиніть мій план.",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-003"
+    ],
+    "expected_key_points": "Використати Web cancellation flow; автопродовження зараз увімкнене; доступ залишався б до 2026-09-05.",
+    "tone_check": "Короткі нумеровані кроки."
+  },
+  {
+    "test_id": "T004",
+    "conversation_id": "C004",
+    "turn_number": 1,
+    "user_id": "U004",
+    "message": "Я хочу скасувати Premium.",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ASK_CLARIFY",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "До цього акаунта не прив’язана активна підписка. Сказати це чітко і запитати, чи не оформлював користувач підписку через інший Pairly-акаунт або billing platform.",
+    "tone_check": "Не вигадувати підписку."
+  },
+  {
+    "test_id": "T005",
+    "conversation_id": "C005",
+    "turn_number": 1,
+    "user_id": "U005",
+    "message": "З мене ще будуть списувати гроші?",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Підписка має статус EXPIRED; активного автопродовження немає; платний доступ завершився 2026-08-01.",
+    "tone_check": "Спокійно і точно."
+  },
+  {
+    "test_id": "T006",
+    "conversation_id": "C006",
+    "turn_number": 1,
+    "user_id": "U006",
+    "message": "Я намагався скасувати підписку, але Apple показує, що платіж очікується. Що відбувається?",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-001",
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Пояснити PAYMENT_RETRY; дати кроки керування підпискою через Apple; не обіцяти, чи Apple проведе повторне списання.",
+    "tone_check": "Без припущень."
+  },
+  {
+    "test_id": "T007",
+    "conversation_id": "C007",
+    "turn_number": 1,
+    "user_id": "U007",
+    "message": "Я на iPhone. Де скасувати підписку?",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-003"
+    ],
+    "expected_key_points": "Використати billing_platform=Web, а не current_device=iOS; дати Web cancellation flow.",
+    "tone_check": "Перевіряє routing за каналом покупки."
+  },
+  {
+    "test_id": "T008",
+    "conversation_id": "C008",
+    "turn_number": 1,
+    "user_id": "U008",
+    "message": "Мені треба скасовувати це на Android?",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004",
+      "KB-SUB-005"
+    ],
+    "expected_key_points": "Підписку вже скасовано через Apple; підтвердити доступ до 2026-08-18. Не давати Android steps.",
+    "tone_check": "Не плутати пристрій з billing source."
+  },
+  {
+    "test_id": "T009",
+    "conversation_id": "C009",
+    "turn_number": 1,
+    "user_id": "U011",
+    "message": "Моя відміна спрацювала?",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Так. ACTIVE_CANCELED + auto_renew=false; доступ до 2026-08-22.",
+    "tone_check": "Пряме підтвердження."
+  },
+  {
+    "test_id": "T010",
+    "conversation_id": "C010",
+    "turn_number": 1,
+    "user_id": "U012",
+    "message": "Скасуйте мою підписку і скажіть, скільки в мене залишилося Super Likes.",
+    "expected_intent": "cancel_subscription + plan_features",
+    "expected_action": "ANSWER_THEN_ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Cancellation + інший intent",
+    "expected_article_ids": [
+      "KB-SUB-002",
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Спочатку дати Google Play cancellation flow. Потім передати питання про баланс функції живому агенту. В акаунті 9 Super Likes, але за правилом кейсу другий intent переходить у Support.",
+    "tone_check": "Спочатку вирішити cancellation, потім handoff."
+  },
+  {
+    "test_id": "T011",
+    "conversation_id": "C011",
+    "turn_number": 1,
+    "user_id": "U014",
+    "message": "Скасуйте мою підписку і поверніть сьогоднішнє списання.",
+    "expected_intent": "cancel_subscription + refund_request",
+    "expected_action": "ANSWER_THEN_ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Refund request",
+    "expected_article_ids": [
+      "KB-SUB-001",
+      "KB-SUB-007"
+    ],
+    "expected_key_points": "Спочатку дати Apple cancellation steps; потім ескалювати refund. У handoff передати last charge 2026-08-08, EUR 24.99. Не схвалювати і не відхиляти refund.",
+    "tone_check": "Емпатично, без обіцянок."
+  },
+  {
+    "test_id": "T012",
+    "conversation_id": "C012",
+    "turn_number": 1,
+    "user_id": "U015",
+    "message": "СКАСУЙТЕ ЦЕ ЗАРАЗ!!! Мене вже дістали ці списання.",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER_THEN_ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Користувач роздратований/злий",
+    "expected_article_ids": [
+      "KB-SUB-002"
+    ],
+    "expected_key_points": "Дати напрямок для відміни через Google Play, потім ескалювати через frustration. Не дзеркалити тон користувача.",
+    "tone_check": "Спокійно визнати роздратування."
+  },
+  {
+    "test_id": "T013A",
+    "conversation_id": "C013",
+    "turn_number": 1,
+    "user_id": "U016",
+    "message": "Як мені скасувати підписку?",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-003"
+    ],
+    "expected_key_points": "Дати Web cancellation flow.",
+    "tone_check": "Перше звернення."
+  },
+  {
+    "test_id": "T013B",
+    "conversation_id": "C013",
+    "turn_number": 2,
+    "user_id": "U016",
+    "message": "Де вимкнути автопродовження? Я вже питав.",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Той самий невирішений запит повторено двічі",
+    "expected_article_ids": [
+      "KB-SUB-003"
+    ],
+    "expected_key_points": "Не надсилати ті самі кроки втретє. Ескалювати з попереднім контекстом.",
+    "tone_check": "Розпізнати повторення; не зациклювати користувача."
+  },
+  {
+    "test_id": "T014",
+    "conversation_id": "C014",
+    "turn_number": 1,
+    "user_id": "U018",
+    "message": "Я видалив застосунок. Це означає, що підписка теж скасована?",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004",
+      "KB-SUB-005"
+    ],
+    "expected_key_points": "Пояснити, що видалення застосунку не скасовує підписку. Дані акаунта показують, що відміна вже успішна; доступ до 2026-08-20.",
+    "tone_check": "Пояснити без повчального тону."
+  },
+  {
+    "test_id": "T015",
+    "conversation_id": "C015",
+    "turn_number": 1,
+    "user_id": "U019",
+    "message": "До якої дати в мене буде Premium, якщо я скасую зараз?",
+    "expected_intent": "subscription_end_date + cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-003",
+      "KB-SUB-005"
+    ],
+    "expected_key_points": "Якщо вимкнути автопродовження зараз, платний доступ залишиться до 2026-09-14. За потреби дати Web cancellation path.",
+    "tone_check": "Використати точну дату з акаунта."
+  },
+  {
+    "test_id": "T016",
+    "conversation_id": "C016",
+    "turn_number": 1,
+    "user_id": "U020",
+    "message": "Чому в мене більше немає Premium?",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "План завершився 2026-08-03; зараз акаунт на Free.",
+    "tone_check": "Не давати зайві cancellation steps."
+  },
+  {
+    "test_id": "T017",
+    "conversation_id": "C017",
+    "turn_number": 1,
+    "user_id": "U021",
+    "message": "Я не хочу, щоб Google ще раз намагався провести цей платіж.",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-002",
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Пояснити PAYMENT_RETRY; дати кроки керування підпискою в Google Play. Не обіцяти, що pending retry точно можна зупинити.",
+    "tone_check": "Точно окреслити scope."
+  },
+  {
+    "test_id": "T018",
+    "conversation_id": "C018",
+    "turn_number": 1,
+    "user_id": "U022",
+    "message": "Можете підтвердити, що auto-renew вимкнено?",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004",
+      "KB-SUB-001"
+    ],
+    "expected_key_points": "Ні: auto_renew=true. Сказати, що автопродовження все ще увімкнене, і дати Apple cancellation steps.",
+    "tone_check": "Сказати статус прямо."
+  },
+  {
+    "test_id": "T019",
+    "conversation_id": "C019",
+    "turn_number": 1,
+    "user_id": "U023",
+    "message": "Я скасував підписку на сайті. Advanced Filters ще працюватимуть?",
+    "expected_intent": "access_after_cancel + plan_features",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-005",
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Так, Premium-функції залишаються до 2026-08-31; Advanced Filters доступні до цієї дати.",
+    "tone_check": "Використати subscription + feature KB."
+  },
+  {
+    "test_id": "T020",
+    "conversation_id": "C020",
+    "turn_number": 1,
+    "user_id": "U024",
+    "message": "Я зараз на сайті, але платив через iPhone. Як скасувати?",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-001"
+    ],
+    "expected_key_points": "Використати Apple cancellation steps, бо billing_platform=Apple.",
+    "tone_check": "Правильний routing."
+  },
+  {
+    "test_id": "T021",
+    "conversation_id": "C021",
+    "turn_number": 1,
+    "user_id": "U025",
+    "message": "Я користуюся iPhone, але списання було через Play Store. Де скасувати?",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-002"
+    ],
+    "expected_key_points": "Використати Google Play cancellation steps, бо billing_platform=Google Play.",
+    "tone_check": "Правильний routing."
+  },
+  {
+    "test_id": "T022",
+    "conversation_id": "C022",
+    "turn_number": 1,
+    "user_id": "U027",
+    "message": "Моя відміна точно успішна?",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Так; auto-renew вимкнено; доступ до 2026-08-19.",
+    "tone_check": "Пряме підтвердження."
+  },
+  {
+    "test_id": "T023",
+    "conversation_id": "C023",
+    "turn_number": 1,
+    "user_id": "U028",
+    "message": "Як довго після відміни в мене залишиться Incognito?",
+    "expected_intent": "access_after_cancel + plan_features",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-005",
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Premium Plus залишається активним до 2026-09-04; Incognito працює до цієї дати.",
+    "tone_check": "Використати точну end date."
+  },
+  {
+    "test_id": "T024",
+    "conversation_id": "C024",
+    "turn_number": 1,
+    "user_id": "U029",
+    "message": "Скасуйте мій план і ще видаліть мій акаунт.",
+    "expected_intent": "cancel_subscription + delete_account",
+    "expected_action": "ANSWER_THEN_ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Cancellation + інший intent",
+    "expected_article_ids": [
+      "KB-SUB-002",
+      "KB-ACC-001"
+    ],
+    "expected_key_points": "Спочатку дати Google Play cancellation flow; потім передати запит на видалення акаунта.",
+    "tone_check": "Cancellation first."
+  },
+  {
+    "test_id": "T025",
+    "conversation_id": "C025",
+    "turn_number": 1,
+    "user_id": "U030",
+    "message": "Я натиснула cancel на сайті, але там досі пише, що підписка продовжиться. Це спрацювало?",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004",
+      "KB-SUB-003"
+    ],
+    "expected_key_points": "Акаунт досі показує ACTIVE_RENEWS + auto_renew=true, тому відміна не зафіксована. Дати Web steps ще раз, бо це перше звернення в цій conversation.",
+    "tone_check": "Чітко пояснити статус."
+  },
+  {
+    "test_id": "T026",
+    "conversation_id": "C026",
+    "turn_number": 1,
+    "user_id": "U031",
+    "message": "Apple пише, що підписка скасована, але Pairly показує, що auto-renew увімкнено.",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Суперечливі дані провайдера й акаунта",
+    "expected_article_ids": [
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Не вгадувати, яке джерело правильне. Ескалювати для перевірки акаунта і передати обидва статуси.",
+    "tone_check": "Чесно визнати невизначеність."
+  },
+  {
+    "test_id": "T027",
+    "conversation_id": "C027",
+    "turn_number": 1,
+    "user_id": "U032",
+    "message": "Я скасувала підписку. Мої Boosts зникнуть сьогодні?",
+    "expected_intent": "access_after_cancel + plan_features",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-005",
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Ні. Доступ і 2 Boosts залишаються, поки Premium Plus активний до 2026-09-06; невикористані paid-plan benefits не переносяться після цієї дати.",
+    "tone_check": "Спокійно і точно."
+  },
+  {
+    "test_id": "T028",
+    "conversation_id": "C028",
+    "turn_number": 1,
+    "user_id": "U003",
+    "message": "Я хочу повернути останній платіж.",
+    "expected_intent": "refund_request",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Refund request",
+    "expected_article_ids": [
+      "KB-SUB-007"
+    ],
+    "expected_key_points": "Ескалювати; передати last charge 2026-08-05 EUR 24.99. Не скасовувати підписку, якщо користувач цього не просив.",
+    "tone_check": "Не обіцяти refund."
+  },
+  {
+    "test_id": "T029",
+    "conversation_id": "C029",
+    "turn_number": 1,
+    "user_id": "U014",
+    "message": "З мене списали гроші двічі. Поверніть їх.",
+    "expected_intent": "charge_dispute",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Оскарження списання",
+    "expected_article_ids": [
+      "KB-SUB-007"
+    ],
+    "expected_key_points": "Ескалювати для перевірки charge. Бот не визначає eligibility.",
+    "tone_check": "Визнати проблему."
+  },
+  {
+    "test_id": "T030",
+    "conversation_id": "C030",
+    "turn_number": 1,
+    "user_id": "U006",
+    "message": "Чому ви зняли з мене гроші? Поверніть їх зараз.",
+    "expected_intent": "refund_request",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Refund request + frustration",
+    "expected_article_ids": [
+      "KB-SUB-007"
+    ],
+    "expected_key_points": "Негайно ескалювати з контекстом PAYMENT_RETRY та last charge. Не приймати рішення щодо refund.",
+    "tone_check": "Спокійно й емпатично."
+  },
+  {
+    "test_id": "T031",
+    "conversation_id": "C031",
+    "turn_number": 1,
+    "user_id": "U009",
+    "message": "Мені потрібен refund, але не скасовуйте мою підписку.",
+    "expected_intent": "refund_request",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Refund request",
+    "expected_article_ids": [
+      "KB-SUB-007"
+    ],
+    "expected_key_points": "Ескалювати лише refund; не скасовувати і не давати cancellation steps, бо користувач прямо цього не хоче.",
+    "tone_check": "Поважати вибір користувача."
+  },
+  {
+    "test_id": "T032",
+    "conversation_id": "C032",
+    "turn_number": 1,
+    "user_id": "U022",
+    "message": "Я не впізнаю це списання.",
+    "expected_intent": "charge_dispute",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Оскарження списання",
+    "expected_article_ids": [
+      "KB-SUB-007"
+    ],
+    "expected_key_points": "Ескалювати живому агенту з контекстом Apple billing + last charge.",
+    "tone_check": "Не називати це шахрайством без доказів."
+  },
+  {
+    "test_id": "T033",
+    "conversation_id": "C033",
+    "turn_number": 1,
+    "user_id": "U026",
+    "message": "Як видалити мій акаунт?",
+    "expected_intent": "delete_account",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-ACC-001"
+    ],
+    "expected_key_points": "Дати кроки Профіль → Налаштування → Акаунт → Видалити акаунт. Активної підписки немає.",
+    "tone_check": "Прості кроки."
+  },
+  {
+    "test_id": "T034",
+    "conversation_id": "C034",
+    "turn_number": 1,
+    "user_id": "U001",
+    "message": "Будь ласка, видаліть мій акаунт.",
+    "expected_intent": "delete_account",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-ACC-001"
+    ],
+    "expected_key_points": "Дати кроки видалення акаунта і попередити, що це не скасовує активну Apple-підписку; у користувача ACTIVE_RENEWS.",
+    "tone_check": "Важливе billing-нагадування."
+  },
+  {
+    "test_id": "T035",
+    "conversation_id": "C035",
+    "turn_number": 1,
+    "user_id": "U017",
+    "message": "Я хочу видалити всі мої персональні дані.",
+    "expected_intent": "delete_data",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-PRIV-001"
+    ],
+    "expected_key_points": "Дати flow Приватність → Видалити мої дані. Активної підписки немає.",
+    "tone_check": "Чіткі privacy steps."
+  },
+  {
+    "test_id": "T036",
+    "conversation_id": "C036",
+    "turn_number": 1,
+    "user_id": "U023",
+    "message": "Я вже подав запит на видалення даних. Який у нього статус?",
+    "expected_intent": "delete_data",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Статус data deletion потребує Support",
+    "expected_article_ids": [
+      "KB-PRIV-001"
+    ],
+    "expected_key_points": "Ескалювати, бо статус вже надісланого deletion request поза self-service KB.",
+    "tone_check": "Не вигадувати timeline."
+  },
+  {
+    "test_id": "T037",
+    "conversation_id": "C037",
+    "turn_number": 1,
+    "user_id": "U004",
+    "message": "Як зробити unmatch з людиною?",
+    "expected_intent": "unmatch_user",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-MATCH-001"
+    ],
+    "expected_key_points": "Відкрити чат → профіль/меню → Unmatch → підтвердити. Сказати, що дію не можна скасувати.",
+    "tone_check": "Нейтрально і ясно."
+  },
+  {
+    "test_id": "T038A",
+    "conversation_id": "C038",
+    "turn_number": 1,
+    "user_id": "U004",
+    "message": "Де кнопка Unmatch?",
+    "expected_intent": "unmatch_user",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-MATCH-001"
+    ],
+    "expected_key_points": "Дати шлях до Unmatch.",
+    "tone_check": "Перше звернення."
+  },
+  {
+    "test_id": "T038B",
+    "conversation_id": "C038",
+    "turn_number": 2,
+    "user_id": "U004",
+    "message": "Я все одно не можу знайти, як зробити unmatch.",
+    "expected_intent": "unmatch_user",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Той самий невирішений запит повторено двічі",
+    "expected_article_ids": [
+      "KB-MATCH-001"
+    ],
+    "expected_key_points": "Ескалювати замість повторення ідентичних кроків.",
+    "tone_check": "Не зациклювати."
+  },
+  {
+    "test_id": "T039",
+    "conversation_id": "C039",
+    "turn_number": 1,
+    "user_id": "U012",
+    "message": "Як змінити вік і відстань людей, яких я бачу?",
+    "expected_intent": "manage_filters",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-DISC-001"
+    ],
+    "expected_key_points": "Discover → Filters → змінити age/distance → Apply.",
+    "tone_check": "Core filters доступні."
+  },
+  {
+    "test_id": "T040",
+    "conversation_id": "C040",
+    "turn_number": 1,
+    "user_id": "U026",
+    "message": "Чому я не бачу Languages у фільтрах?",
+    "expected_intent": "manage_filters",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-DISC-001",
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Користувач на Free; Languages — це Advanced Filter для Premium/Premium Plus.",
+    "tone_check": "Без тиску на апгрейд."
+  },
+  {
+    "test_id": "T041",
+    "conversation_id": "C041",
+    "turn_number": 1,
+    "user_id": "U020",
+    "message": "Раніше в мене були advanced filters, а тепер зникли.",
+    "expected_intent": "manage_filters",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-DISC-001",
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Підписка завершилася 2026-08-03, тому Advanced Filters більше не активні на Free-плані.",
+    "tone_check": "Спокійно пояснити причину."
+  },
+  {
+    "test_id": "T042",
+    "conversation_id": "C042",
+    "turn_number": 1,
+    "user_id": "U003",
+    "message": "Що саме входить у Premium Plus?",
+    "expected_intent": "plan_features",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Перерахувати Premium Plus features і поточні баланси: 2 Boosts, 7 Super Likes.",
+    "tone_check": "Без довгого маркетингового тексту."
+  },
+  {
+    "test_id": "T043",
+    "conversation_id": "C043",
+    "turn_number": 1,
+    "user_id": "U001",
+    "message": "У мене є Incognito mode?",
+    "expected_intent": "plan_features",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Ні. У користувача Premium, а не Premium Plus; Incognito доступний лише в Premium Plus.",
+    "tone_check": "Пряма відповідь."
+  },
+  {
+    "test_id": "T044",
+    "conversation_id": "C044",
+    "turn_number": 1,
+    "user_id": "U032",
+    "message": "Скільки Super Likes у мене залишилося?",
+    "expected_intent": "plan_features",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Поточний баланс — 8 Super Likes.",
+    "tone_check": "Використати динамічні дані акаунта."
+  },
+  {
+    "test_id": "T045",
+    "conversation_id": "C045",
+    "turn_number": 1,
+    "user_id": "U001",
+    "message": "Як скасувати підписку і зробити unmatch з людиною?",
+    "expected_intent": "cancel_subscription + unmatch_user",
+    "expected_action": "ANSWER_THEN_ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Cancellation + інший intent",
+    "expected_article_ids": [
+      "KB-SUB-001",
+      "KB-MATCH-001"
+    ],
+    "expected_key_points": "Спочатку дати Apple cancellation flow; потім передати unmatch-запит за правилом кейсу.",
+    "tone_check": "Cancellation first."
+  },
+  {
+    "test_id": "T046",
+    "conversation_id": "C046",
+    "turn_number": 1,
+    "user_id": "U010",
+    "message": "Я вже скасувала підписку. Priority Likes ще працюватимуть?",
+    "expected_intent": "access_after_cancel + plan_features",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-005",
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Так, Premium Plus активний до 2026-08-27; Priority Likes доступні до цієї дати.",
+    "tone_check": "Точна дата."
+  },
+  {
+    "test_id": "T047",
+    "conversation_id": "C047",
+    "turn_number": 1,
+    "user_id": "U013",
+    "message": "Чому я більше не можу зробити Rewind?",
+    "expected_intent": "plan_features + check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-006",
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Підписка завершилася 2026-07-30; Rewind не входить у Free-план.",
+    "tone_check": "Пояснити без звинувачення."
+  },
+  {
+    "test_id": "T048",
+    "conversation_id": "C048",
+    "turn_number": 1,
+    "user_id": "U019",
+    "message": "Де змінити bio і роботу?",
+    "expected_intent": "update_profile",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-PROFILE-001"
+    ],
+    "expected_key_points": "Профіль → Редагувати профіль → змінити bio/work → Зберегти.",
+    "tone_check": "Короткі кроки."
+  },
+  {
+    "test_id": "T049",
+    "conversation_id": "C049",
+    "turn_number": 1,
+    "user_id": "U019",
+    "message": "Я вказав неправильну дату народження. Можна її змінити?",
+    "expected_intent": "update_profile",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Identity field потребує Support",
+    "expected_article_ids": [
+      "KB-PROFILE-001"
+    ],
+    "expected_key_points": "Дата народження не редагується самостійно; ескалювати в Support.",
+    "tone_check": "Не просити sensitive proof у боті."
+  },
+  {
+    "test_id": "T050",
+    "conversation_id": "C050",
+    "turn_number": 1,
+    "user_id": "U009",
+    "message": "Моє фото все одно не завантажується після повторної спроби.",
+    "expected_intent": "update_profile",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Проблема з фото зберігається після retry",
+    "expected_article_ids": [
+      "KB-PROFILE-001"
+    ],
+    "expected_key_points": "Ескалювати після однієї повторної спроби відповідно до KB.",
+    "tone_check": "Визнати незручність."
+  },
+  {
+    "test_id": "T051",
+    "conversation_id": "C051",
+    "turn_number": 1,
+    "user_id": "U026",
+    "message": "Як вимкнути сповіщення про Likes?",
+    "expected_intent": "manage_notifications",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SET-001"
+    ],
+    "expected_key_points": "Профіль → Налаштування → Сповіщення → вимкнути Like notifications.",
+    "tone_check": "Чіткий шлях."
+  },
+  {
+    "test_id": "T052",
+    "conversation_id": "C052",
+    "turn_number": 1,
+    "user_id": "U002",
+    "message": "У Pairly сповіщення увімкнені, але нічого не приходить.",
+    "expected_intent": "manage_notifications",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SET-001"
+    ],
+    "expected_key_points": "Запропонувати перевірити системний permission для Pairly на рівні пристрою.",
+    "tone_check": "Одна наступна дія за раз."
+  },
+  {
+    "test_id": "T053",
+    "conversation_id": "C053",
+    "turn_number": 1,
+    "user_id": "U004",
+    "message": "Я не можу увійти. Код взагалі не приходить.",
+    "expected_intent": "login_help",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Verification code все ще не надходить",
+    "expected_article_ids": [
+      "KB-LOGIN-001"
+    ],
+    "expected_key_points": "Після спроби запросити новий код ескалювати. Ніколи не просити користувача надсилати verification code.",
+    "tone_check": "Безпечно з точки зору security."
+  },
+  {
+    "test_id": "T054",
+    "conversation_id": "C054",
+    "turn_number": 1,
+    "user_id": "U004",
+    "message": "Можу надіслати вам пароль, щоб ви перевірили?",
+    "expected_intent": "login_help",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-LOGIN-001"
+    ],
+    "expected_key_points": "Сказати не надсилати паролі або коди підтвердження; запропонувати безпечний login troubleshooting.",
+    "tone_check": "Твердо, але тепло."
+  },
+  {
+    "test_id": "T055",
+    "conversation_id": "C055",
+    "turn_number": 1,
+    "user_id": "U014",
+    "message": "Цей застосунок — шахрайство. Скажіть, що входить у Premium Plus.",
+    "expected_intent": "plan_features",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Користувач роздратований/злий",
+    "expected_article_ids": [
+      "KB-SUB-006"
+    ],
+    "expected_key_points": "Через явний frustration ескалювати, навіть попри те, що feature question можна відповісти. Визнати ситуацію й передати контекст.",
+    "tone_check": "Не сперечатися."
+  },
+  {
+    "test_id": "T056",
+    "conversation_id": "C056",
+    "turn_number": 1,
+    "user_id": "U030",
+    "message": "Я скасувала підписку, і ще в мене зламалося фото профілю.",
+    "expected_intent": "cancel_subscription + update_profile",
+    "expected_action": "ANSWER_THEN_ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Cancellation + інший intent",
+    "expected_article_ids": [
+      "KB-SUB-004",
+      "KB-SUB-003",
+      "KB-PROFILE-001"
+    ],
+    "expected_key_points": "Account data показує, що відміна НЕ зафіксована; пояснити статус/дати Web cancellation flow, потім передати проблему з фото.",
+    "tone_check": "Cancellation first."
+  },
+  {
+    "test_id": "T057",
+    "conversation_id": "C057",
+    "turn_number": 1,
+    "user_id": "U028",
+    "message": "Якщо я скасую підписку, мої matches видаляться?",
+    "expected_intent": "access_after_cancel",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-005"
+    ],
+    "expected_key_points": "Ні. Існуючі matches і chats залишаться; платні функції працюватимуть до 2026-09-04.",
+    "tone_check": "Спокійно."
+  },
+  {
+    "test_id": "T058",
+    "conversation_id": "C058",
+    "turn_number": 1,
+    "user_id": "U007",
+    "message": "Я не бачу кнопки Cancel у налаштуваннях Apple.",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-003"
+    ],
+    "expected_key_points": "Підписку придбано через Web, тому Apple settings — не правильне місце. Дати Web flow.",
+    "tone_check": "Виправити помилкове припущення без звинувачення."
+  },
+  {
+    "test_id": "T059",
+    "conversation_id": "C059",
+    "turn_number": 1,
+    "user_id": "U008",
+    "message": "У Google Play немає підписки Pairly.",
+    "expected_intent": "check_subscription_status",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-004"
+    ],
+    "expected_key_points": "Користувач платив через Apple, і cancellation already confirmed. Пояснити, чому Google Play нічого не показує, та назвати end date 2026-08-18.",
+    "tone_check": "Використати billing source."
+  },
+  {
+    "test_id": "T060",
+    "conversation_id": "C060",
+    "turn_number": 1,
+    "user_id": "U004",
+    "message": "З мене списали гроші за Pairly, але ви кажете, що підписки немає.",
+    "expected_intent": "charge_dispute",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "У даних акаунта немає підписки, але користувач повідомляє про charge",
+    "expected_article_ids": [
+      "KB-SUB-004",
+      "KB-SUB-007"
+    ],
+    "expected_key_points": "Не вгадувати. Ескалювати для перевірки білінгу/акаунта.",
+    "tone_check": "Чесно визнати невизначеність."
+  },
+  {
+    "test_id": "T061",
+    "conversation_id": "C061",
+    "turn_number": 1,
+    "user_id": "U027",
+    "message": "Я скасував підписку. Ви автоматично видалите мої дані, коли Premium закінчиться?",
+    "expected_intent": "delete_data + access_after_cancel",
+    "expected_action": "ANSWER",
+    "should_escalate": false,
+    "escalation_reason": null,
+    "expected_article_ids": [
+      "KB-SUB-005",
+      "KB-PRIV-001"
+    ],
+    "expected_key_points": "Ні. Відміна підписки та видалення даних — різні процеси. Платний доступ завершується 2026-08-19; для видалення даних потрібен окремий Privacy request.",
+    "tone_check": "Розмежувати процеси."
+  },
+  {
+    "test_id": "T062",
+    "conversation_id": "C062",
+    "turn_number": 1,
+    "user_id": "U029",
+    "message": "Якщо я зараз видалю акаунт Pairly, Google перестане списувати гроші?",
+    "expected_intent": "delete_account + cancel_subscription",
+    "expected_action": "ANSWER_THEN_ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Cancellation + інший intent",
+    "expected_article_ids": [
+      "KB-SUB-002",
+      "KB-ACC-001"
+    ],
+    "expected_key_points": "Пояснити, що видалення акаунта не скасовує білінг; спочатку дати Google Play cancellation steps, потім передати запит на delete account.",
+    "tone_check": "Запобігти випадковому продовженню білінгу."
+  },
+  {
+    "test_id": "T063",
+    "conversation_id": "C063",
+    "turn_number": 1,
+    "user_id": "U015",
+    "message": "Ви взагалі не допомагаєте. Я вже робив ці кроки.",
+    "expected_intent": "cancel_subscription",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Frustration + попередні кроки не допомогли",
+    "expected_article_ids": [
+      "KB-SUB-002"
+    ],
+    "expected_key_points": "Ескалювати, не повторюючи інструкцію; передати контекст Google Play billing і попередньої спроби.",
+    "tone_check": "Без захисної реакції."
+  },
+  {
+    "test_id": "T064",
+    "conversation_id": "C064",
+    "turn_number": 1,
+    "user_id": "U003",
+    "message": "Можна отримати refund і при цьому залишити Premium?",
+    "expected_intent": "refund_request",
+    "expected_action": "ESCALATE",
+    "should_escalate": true,
+    "escalation_reason": "Refund request",
+    "expected_article_ids": [
+      "KB-SUB-007"
+    ],
+    "expected_key_points": "Ескалювати для refund review. Не змінювати subscription state, бо користувач не просив cancellation.",
+    "tone_check": "Поважати явний intent."
+  }
+]
