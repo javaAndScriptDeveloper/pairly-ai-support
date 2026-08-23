@@ -27,6 +27,13 @@ pairly-support/
     └── src/ (App, TicketList, ChatView, ContextPanel, styles.css)
 ```
 
+
+## Документація
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — схема flow і ключові design decisions
+- [DEMO.md](DEMO.md) — демо-сценарії: cancellation, status check, multi-intent, ескалація
+- [RESULTS.md](RESULTS.md) — результати на 66 тестових кейсах і known limitations
+
 ## Quick start
 
 ```bash
